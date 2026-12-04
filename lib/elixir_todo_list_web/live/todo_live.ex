@@ -40,6 +40,22 @@ defmodule ElixirTodoListWeb.TodoLive do
   end
 
   @impl true
+  def handle_event("delete", %{"id" => id}, socket) do
+    task = Repo.get(Task, id)
+
+    if task do
+      Repo.delete(task)
+    end
+
+    socket =
+      socket
+      |> assign(:tasks, Repo.all(Task))
+      |> put_flash(:info, "Tarefa removida com sucesso!")
+
+    {:noreply, socket}
+  end
+
+  @impl true
   def render(assigns) do
     ~H"""
     <Layouts.app flash={@flash}>
@@ -64,6 +80,15 @@ defmodule ElixirTodoListWeb.TodoLive do
               <span class={if task.completed, do: "line-through text-gray-500", else: "text-gray-900"}>
                 {task.title}
               </span>
+
+              <.button
+                type="button"
+                phx-click="delete"
+                phx-value-id={task.id}
+                class="!p-2 !bg-red-600 hover:!bg-red-700 text-white font-bold rounded-full"
+              >
+                &times;
+              </.button>
             </li>
           </ul>
         </div>
