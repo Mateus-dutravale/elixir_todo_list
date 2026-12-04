@@ -7,7 +7,7 @@ defmodule ElixirTodoListWeb.TodoLive do
   def mount(_params, _session, socket) do
     tasks = Repo.all(Task)
     changeset = Task.changeset(%Task{}, %{})
-    form = to_form(changeset)
+    form = to_form(changeset, id: "form-#{System.unique_integer([:positive])}")
 
     socket =
       assign(socket,
@@ -26,10 +26,11 @@ defmodule ElixirTodoListWeb.TodoLive do
       case Repo.insert(changeset) do
         {:ok, _new_task} ->
           novo_changeset_vazio = Task.changeset(%Task{}, %{})
+          novo_form = to_form(novo_changeset_vazio, id: "form-#{System.unique_integer([:positive])}")
 
           socket
           |> assign(:tasks, Repo.all(Task))
-          |> assign(:form, to_form(novo_changeset_vazio))
+          |> assign(:form, novo_form)
           |> put_flash(:info, "Tarefa salva com sucesso!")
 
         {:error, failed_changeset} ->
@@ -87,15 +88,17 @@ defmodule ElixirTodoListWeb.TodoLive do
         </.form>
 
         <div class="mt-8">
+          <div class="mt-8">
           <ul id="task-list">
             <li
               :for={task <- @tasks}
-              id={"task-#{task.id}"}
+              id={"task-item-#{task.id}"}
               class="flex justify-between items-center p-3 border-b"
             >
-              <% task_form = Task.changeset(task, %{}) |> to_form(id: "task-#{task.id}") %>
+              <% task_form = Task.changeset(task, %{}) |> to_form(id: "task-form-#{task.id}") %>
               <.form
                 for={task_form}
+                id={"form-wrapper-#{task.id}"}
                 phx-change="toggle_complete"
                 phx-value-id={task.id}
                 class="flex-grow"
@@ -118,6 +121,7 @@ defmodule ElixirTodoListWeb.TodoLive do
 
               <.button
                 type="button"
+                id={"delete-btn-#{task.id}"}
                 phx-click="delete"
                 phx-value-id={task.id}
                 class="!p-1 !bg-red-500 hover:!bg-red-700 text-white font-bold rounded-full"
@@ -126,6 +130,7 @@ defmodule ElixirTodoListWeb.TodoLive do
               </.button>
             </li>
           </ul>
+        </div>
         </div>
       </div>
     </Layouts.app>
