@@ -1,6 +1,6 @@
 # Todo List — Elixir + Phoenix LiveView
 
-> 🎥 **Vídeo de Apresentação:** [Assista à demonstração completa da dupla aqui]([http://google.com](https://drive.google.com/file/d/1VYCh0W0rac817MZexNQtzTXPjrImMM40/view?usp=sharing))
+> 🎥 **Vídeo de Apresentação:** [Assista à demonstração completa da dupla aqui](https://drive.google.com/file/d/1VYCh0W0rac817MZexNQtzTXPjrImMM40/view?usp=sharing)
 
 **Integrantes da Dupla:**
 - Emerson Paulo Pinheiro Muniz
